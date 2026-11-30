@@ -23,28 +23,27 @@ public class Grafo {
         return V >= 0 && V < this.qtdVertices;
     }
 
-    public void adicionarAresta(int V1, int V2) {
-       //Não permite arestas duplicadas ou laços
-       if (this.verticeValido(V1) && this.verticeValido(V2)){
+    public boolean temAresta(int V1, int V2) {
+        if (this.verticeValido(V1) && this.verticeValido(V2) && this.adjacencia.get(V1).contains(V2)) {
+            return true;
+        }    
 
-           if (V1 == V2) {
-               System.out.println("Erro! Não é possível adicionar laços!"); 
+        return false;
+    }
+
+    public void adicionarAresta(int V1, int V2) {
+       //Não permite laços ou arestas duplicadas 
+       if (this.verticeValido(V1) && this.verticeValido(V2)) {
+           if (V1 == V2 || this.temAresta(V1, V2)) { 
                return;
            }
-
-           if (this.adjacencia.get(V1).contains(V2)) {
-                System.out.println("Erro! Não é possível adicionar uma aresta duplicada!");
-                return;
-            }
 
            this.adjacencia.get(V1).add(V2);
            this.adjacencia.get(V2).add(V1);
            this.qtdArestas += 1;
-           System.out.println("Aresta adicionada com sucesso!");
+       } 
 
-       } else {
-           System.out.println("Erro! A aresta contém vértices inválidos");
-       }
+       return;
     }
 
     public List<Integer> getVizinhos(int V){
