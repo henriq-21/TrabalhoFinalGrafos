@@ -21,13 +21,11 @@ public class WelshPowell implements HeuristicaColoracao {
             return cores;
         }
 
-        // 1. Cria a lista de vértices [0, 1, ..., n - 1]
         List<Integer> verticesOrdenados = new ArrayList<>(quantidadeVertices);
         for (int i = 0; i < quantidadeVertices; i++) {
             verticesOrdenados.add(i);
         }
 
-        // 2. Ordena em ordem decrescente de grau (desempate pelo menor índice)
         verticesOrdenados.sort((v1, v2) -> {
             int comparacaoGrau = Integer.compare(grafo.getGrau(v2), grafo.getGrau(v1));
             if (comparacaoGrau != 0) {
@@ -36,7 +34,6 @@ public class WelshPowell implements HeuristicaColoracao {
             return Integer.compare(v1, v2);
         });
 
-        // 3. Atribui a menor cor disponível seguindo a ordem decrescente de grau
         boolean[] coresIndisponiveis = new boolean[quantidadeVertices];
 
         for (int vertice : verticesOrdenados) {

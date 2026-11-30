@@ -45,7 +45,6 @@ public class TesteWelshPowell {
 
     @Test
     public void deveColorirEstrelaComecandoPeloCentro() {
-        // Vértice 3 é o centro (grau 3); vértices 0, 1 e 2 são folhas (grau 1)
         Grafo g = new Grafo(4);
         g.adicionarAresta(0, 3);
         g.adicionarAresta(1, 3);
@@ -54,7 +53,6 @@ public class TesteWelshPowell {
         WelshPowell wp = new WelshPowell();
         int[] cores = wp.colorir(g);
 
-        // Como o vértice 3 tem o maior grau, deve ser colorido primeiro com a cor 0
         assertEquals(0, cores[3]);
         assertEquals(1, cores[0]);
         assertEquals(1, cores[1]);
