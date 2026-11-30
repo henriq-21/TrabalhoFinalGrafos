@@ -39,22 +39,57 @@ public class DSatur implements HeuristicaColoracao{
         for (int passo = 0; passo < qntd_vertex; passo++)
         {
             int escolhido = nextVertex(cores, coresVizinhas, grauNaoColorido);
-        }
 
+            int cor = encontrarMenorCor(coresVizinhas.get(escolhido));
+            cores[escolhido] = cor;
+
+            for (int vizinho : graph.getVizinhos(escolhido))
+            {
+                if (cores[vizinho] == -1)
+                {
+                    coresVizinhas.get(vizinho).add(cor);
+                    grauNaoColorido[vizinho]--;
+                }
+            }
+        }
         // Retorna o array que contém as cores de todos os vértices
         return cores;
     }
 
-
+    // Devolve para a classe quem é o próximo vértice a ser colorido
     private int nextVertex(int[] cores, List<Set<Integer>> coresVizinhas, int[] grauNaoColorido)
     {
-        // TODO
+        // Variáveis
         int escolhido = -1;
+        int maiorSat = -1;
+        int maiorGrau = -1;
+
+        for (int v = 0; v < cores.length; v++)
+        {
+            if (cores[v] != -1){
+                continue;
+            }
+
+            int sat = coresVizinhas.get(v).size();
+
+            if (sat >maiorSat || (sat == maiorSat && grauNaoColorido[v] > maiorGrau))
+            {
+                maiorSat = sat;
+                maiorGrau = grauNaoColorido[v];
+                escolhido = v;
+            }
+        }
         return escolhido;
     }
 
-    private int encontrarMenorCor(){
+    // retorna para a classe qual é a menor cor que pode colorir o vértice
+    private int encontrarMenorCor(Set<Integer> coresUsadas){
 
-        return -1;
+        int cor = 0;
+        while (coresUsadas.contains(cor))
+        {
+            cor++;
+        }
+        return cor;
     }
 }
