@@ -38,7 +38,7 @@ public class DSatur implements HeuristicaColoracao{
         // Colorir um vértice por interação
         for (int passo = 0; passo < qntd_vertex; passo++)
         {
-            int escolhido = nextVertex(cores, coresVizinhas, grauNaoColorido)
+            int escolhido = nextVertex(cores, coresVizinhas, grauNaoColorido);
         }
 
         // Retorna o array que contém as cores de todos os vértices
@@ -55,5 +55,6 @@ public class DSatur implements HeuristicaColoracao{
 
     private int encontrarMenorCor(){
 
+        return -1;
     }
 }
