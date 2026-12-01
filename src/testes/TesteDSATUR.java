@@ -119,7 +119,7 @@ public class TesteDSATUR {
         assertEquals(3, contarCoresDistintas(cores));
     }
 
-    // --- Validação da saturação dinâmica ---
+    // --- Validação da saturação dinâmica (Lógica) ---
 
     @Test
     public void caminhoMalNumeradoSuperaGulosoSimples() {
@@ -159,7 +159,7 @@ public class TesteDSATUR {
             }
         }
     }
-
+    // Quantas cores diferentes
     private long contarCoresDistintas(int[] cores) {
         return Arrays.stream(cores).distinct().count();
     }
