@@ -46,6 +46,12 @@ public class Grafo {
        return;
     }
 
+    public void adicionarArestaRapida(int V1, int V2) {
+        this.adjacencia.get(V1).add(V2);
+        this.adjacencia.get(V2).add(V1);
+        this.qtdArestas += 1;
+    }
+
     public List<Integer> getVizinhos(int V){
         if (this.verticeValido(V)) {
             return Collections.unmodifiableList(this.adjacencia.get(V));
