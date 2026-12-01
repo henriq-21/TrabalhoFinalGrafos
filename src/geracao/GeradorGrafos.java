@@ -19,7 +19,7 @@ public class GeradorGrafos {
         for (int i = 0; i < n; i++) {
             for (int j = i + 1; j < n; j++) {
                 if (random.nextDouble() < densidade) {
-                    grafo.adicionarAresta(i, j);
+                    grafo.adicionarArestaRapida(i, j);
                 }
             }
         }
@@ -30,7 +30,6 @@ public class GeradorGrafos {
         }
 
         // Caso raro (n pequeno e densidade muito alta): evita grafo completo
-        //TODO: Revisar depois para não usar recursão
         if (grafo.getQuantidadeArestas() == maxArestas) {
             return gerarErdosRenyi(n, densidade, random);
         }
