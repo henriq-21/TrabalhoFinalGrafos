@@ -10,7 +10,7 @@ public class WelshPowell implements HeuristicaColoracao {
     @Override
     public int[] colorir(Grafo grafo) {
         if (grafo == null) {
-            throw new IllegalArgumentException("O grafo não pode ser nulo.");
+            throw new IllegalArgumentException("Grafo inválida");
         }
 
         int quantidadeVertices = grafo.getQuantidadeVertices();
