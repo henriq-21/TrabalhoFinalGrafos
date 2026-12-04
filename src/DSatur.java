@@ -1,6 +1,0 @@
-/**
- * DSatur
- */
-public class DSatur {
-
-}

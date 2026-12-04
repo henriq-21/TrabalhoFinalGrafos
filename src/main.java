@@ -9,10 +9,10 @@ import heuristicas.HeuristicaColoracao;
 import heuristicas.Gulosa;
 import heuristicas.WelshPowell;
 import modelo.Grafo;
-import heuristicas.DSatur;
 import resultados.AnalisadorResultados;
 import resultados.ResultadoColoracao;
 import resultados.ResultadoInstancias;
+import heuristicas.DSatur;
 
 public class Main {
 
